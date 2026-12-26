@@ -8,12 +8,14 @@ repositories {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(8)
+        languageVersion = JavaLanguageVersion.of(17)
     }
-    sourceCompatibility = "1.8"
 }
-compileJava.options.encoding = "UTF-8"
-compileJava.options.compilerArgs << "-Xlint:deprecation" << "-Xlint:unchecked"
+compileJava {
+    options.release = 8
+    options.encoding = "UTF-8"
+    options.compilerArgs << "-Xlint:deprecation" << "-Xlint:unchecked"
+}
 
 sourceSets.main.java.srcDir("src")
 
